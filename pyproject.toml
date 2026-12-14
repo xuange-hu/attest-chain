@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Offline SLSA/in-toto provenance consistency verifier with named checks"
 requires-python = ">=3.10"
 dependencies = []
+license = { text = "MIT" }
 
 [project.scripts]
 attest-chain = "attest_chain.__main__:main"

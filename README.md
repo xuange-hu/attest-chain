@@ -2,6 +2,13 @@
 
 **「这个二进制，真的由这份源码、这个 builder 构建出来吗？」——离线、零依赖，逐项给出可复核判定。**
 
+## 安装
+
+```bash
+pip install "git+https://github.com/xuange-hu/attest-chain.git"
+attest-chain --help  # 装完直接可用；不想装就用 python -m attest_chain
+```
+
 ## 3 步跑通
 
 ```bash
