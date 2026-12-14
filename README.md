@@ -21,11 +21,11 @@ python -m attest_chain --statement /tmp/s.json --artifact /tmp/a.bin --format js
 
 ```
 attest-chain: app.bin -> CONSISTENT
-  [ok] subject_digest_match: sha256 declared=... actual=...
+  [ok] subject_digest_match: sha256 declared=a172cedcae47474b615c54d510a5d84a8dea3032e958587430b413538be3f333 actual=a172cedcae47474b615c54d510a5d84a8dea3032e958587430b413538be3f333
   [ok] builder_identified: builder/buildType=github-hosted
   [ok] source_matches: expected='acme/app' statement='https://github.com/acme/app'
-  [ok] materials_recorded: 1 material(s)
-note: scope: verifies statement-to-artifact consistency, NOT the cryptographic signature chain...
+  [ok] materials_recorded: 1 material(s); buildType=github-hosted
+note: scope: verifies statement-to-artifact consistency, NOT the cryptographic signature chain. Use sigstore/cosign for signature verification.
 ```
 
 ## 为什么不一样
@@ -38,7 +38,7 @@ note: scope: verifies statement-to-artifact consistency, NOT the cryptographic s
 ## 验证
 
 ```bash
-PYTHONPATH=src python -m pytest -q -o addopts=
+PYTHONPATH=src python -m pytest -q
 ```
 
 ## 扩展方向
