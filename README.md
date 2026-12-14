@@ -1,4 +1,5 @@
 # attest-chain
+[![ci](https://github.com/xuange-hu/attest-chain/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/attest-chain/actions/workflows/ci.yml)
 
 **「这个二进制，真的由这份源码、这个 builder 构建出来吗？」——离线、零依赖，逐项给出可复核判定。**
 
