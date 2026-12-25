@@ -84,3 +84,7 @@ def test_malformed_statement_rejected():
         pass
     else:
         raise AssertionError("non-object statement must be rejected")
+
+def test_missing_or_invalid_input_exits_two(tmp_path):
+    from attest_chain.__main__ import main
+    assert main(['--statement', str(tmp_path / 'missing-input'), '--artifact', str(tmp_path / 'missing-input')]) == 2

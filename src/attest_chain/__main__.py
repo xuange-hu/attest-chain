@@ -27,10 +27,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--fail-on", choices=("inconsistent", "none"), default="none")
     args = ap.parse_args(argv)
 
-    with open(args.statement, encoding="utf-8") as fh:
-        statement = parse_statement(fh.read())
-    with open(args.artifact, "rb") as fh:
-        artifact = fh.read()
+    try:
+        with open(args.statement, encoding="utf-8") as fh:
+            statement = parse_statement(fh.read())
+        with open(args.artifact, "rb") as fh:
+            artifact = fh.read()
+    except (OSError, ValueError) as exc:
+        print(f"attest-chain: error: {exc}", file=sys.stderr)
+        return 2
     verdict = verify(statement, artifact, expected_source=args.source, expected_builder=args.builder)
 
     if args.format == "json":
